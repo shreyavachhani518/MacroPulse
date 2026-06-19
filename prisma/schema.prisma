@@ -1,0 +1,28 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String       @id @default(uuid())
+  email     String       @unique
+  meals     LoggedMeal[]
+  createdAt DateTime     @default(now())
+}
+
+model LoggedMeal {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recipeName  String
+  edamamId    String
+  mealType    String   // e.g., Breakfast, Lunch, Dinner, Snack
+  calories    Float
+  protein     Float
+  carbs       Float
+  fat         Float
+  loggedAt    DateTime @default(now()) // Keeps track of the exact day/time they logged it
+}
